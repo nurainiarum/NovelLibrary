@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NovelVerse - Perpustakaan digital novel terbaik dengan koleksi lengkap dari berbagai genre sastra.">
+    <title>NovelVerse — Novel Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========== NAVIGATION ========== -->
+    <nav id="main-nav" class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">Novel<span class="logo-accent">Verse</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link active">Beranda</a></li>
+                <li><a href="#catalog" class="nav-link">Katalog</a></li>
+                <li><a href="#add-book" class="nav-link">Tambah Buku</a></li>
+
+            </ul>
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="hero-section">
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle animate-fade-up">✦ Selamat Datang di Novel Digital ✦</p>
+            <h1 class="hero-title animate-fade-up delay-1">
+                Jelajahi Dunia <br>
+                <span class="gradient-text">Lewat Halaman</span>
+            </h1>
+            <p class="hero-desc animate-fade-up delay-2">
+                Temukan ribuan novel, manga, dan puisi terbaik dari seluruh dunia. 
+                Koleksi lengkap yang siap menemani petualangan imajinasimu.
+            </p>
+            <div class="hero-stats animate-fade-up delay-3">
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-total">0</span>
+                    <span class="stat-label">Total Buku</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-genres">7</span>
+                    <span class="stat-label">Genre</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" id="stat-authors">0</span>
+                    <span class="stat-label">Penulis</span>
+                </div>
+            </div>
+            <a href="#catalog" class="hero-cta animate-fade-up delay-4">
+                <span>Jelajahi Koleksi</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+        <div class="hero-visual animate-fade-up delay-2">
+            <div class="floating-book book-1">📖</div>
+            <div class="floating-book book-2">📕</div>
+            <div class="floating-book book-3">📗</div>
+            <div class="floating-book book-4">📘</div>
+            <div class="floating-book book-5">📙</div>
+        </div>
+    </section>
+
+    <!-- ========== CATALOG SECTION ========== -->
+    <section id="catalog" class="catalog-section">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-tag">Koleksi</p>
+                <h2 class="section-title">Katalog <span class="gradient-text">Novel</span></h2>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar" id="filter-bar">
+                <div class="search-box">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Cari judul, penulis, atau genre...">
+                </div>
+                <div class="filter-chips" id="filter-chips">
+                    <button class="chip active" data-filter="all">Semua</button>
+                    <button class="chip" data-filter="Novel">Novel</button>
+                    <button class="chip" data-filter="Manga">Manga</button>
+                    <button class="chip" data-filter="Poetry">Puisi</button>
+                </div>
+            </div>
+
+            <!-- Book Grid -->
+            <div class="book-grid" id="book-grid">
+                <!-- Books will be rendered here by JavaScript -->
+            </div>
+
+            <p class="empty-state" id="empty-state" style="display:none;">
+                😔 Tidak ada buku yang ditemukan. Coba kata kunci lain!
+            </p>
+        </div>
+    </section>
+
+    <!-- ========== ADD BOOK SECTION ========== -->
+    <section id="add-book" class="add-book-section">
+        <div class="section-container">
+            <div class="section-header">
+                <p class="section-tag">koleksi</p>
+                <h2 class="section-title">Tambah <span class="gradient-text">Buku Baru</span></h2>
+            </div>
+
+            <form id="add-book-form" class="book-form glass-card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="book-type">Tipe Buku</label>
+                        <select id="book-type" required>
+                            <option value="">-- Pilih Tipe --</option>
+                            <option value="Novel">Novel</option>
+                            <option value="Manga">Manga</option>
+                            <option value="Poetry">Puisi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-genre">Genre</label>
+                        <select id="book-genre" required>
+                            <option value="">-- Pilih Genre --</option>
+                            <option value="Fantasi">Fantasi</option>
+                            <option value="Romansa">Romansa</option>
+                            <option value="Misteri">Misteri</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Sejarah">Sejarah</option>
+                            <option value="Petualangan">Petualangan</option>
+                            <option value="Komedi">Komedi</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Action">Action</option>
+                            <option value="Psikologis">Psikologis</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="book-title">Judul</label>
+                        <input type="text" id="book-title" placeholder="Masukkan judul buku" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-author">Penulis</label>
+                        <input type="text" id="book-author" placeholder="Nama penulis" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="book-year">Tahun Terbit</label>
+                        <input type="number" id="book-year" placeholder="2024" min="1800" max="2030" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-rating">Rating (1-5)</label>
+                        <input type="number" id="book-rating" placeholder="4.5" min="1" max="5" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label for="book-synopsis">Sinopsis</label>
+                    <textarea id="book-synopsis" rows="4" placeholder="Tuliskan sinopsis singkat buku..." required></textarea>
+                </div>
+
+                <!-- Extra field for Novel -->
+                <div class="form-group full-width conditional-field" id="novel-field" style="display:none;">
+                    <label for="novel-pages">Jumlah Halaman</label>
+                    <input type="number" id="novel-pages" placeholder="Misal: 350" min="1">
+                </div>
+
+                <!-- Extra field for Manga -->
+                <div class="form-group full-width conditional-field" id="manga-field" style="display:none;">
+                    <label for="manga-volumes">Jumlah Volume</label>
+                    <input type="number" id="manga-volumes" placeholder="12" min="1">
+                </div>
+                <!-- Extra field for Poetry -->
+                <div class="form-group full-width conditional-field" id="poetry-field" style="display:none;">
+                    <label for="poetry-style">Gaya Puisi</label>
+                    <select id="poetry-style">
+                        <option value="Bebas">Bebas</option>
+                        <option value="Soneta">Soneta</option>
+                        <option value="Haiku">Haiku</option>
+                        <option value="Pantun">Pantun</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-book-btn" class="btn-submit">
+                    <span>Tambahkan ke Perpustakaan</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">Novel<span class="logo-accent">Verse</span></span>
+            </div>
+            <p class="footer-text">Dibuat oleh Tim NovelVerse kelompok 1</p>
+            <p class="footer-copyright">© 2026 NovelVerse. Semua hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- ========== BOOK DETAIL MODAL ========== -->
+    <div class="modal-overlay" id="book-modal">
+        <div class="modal-content glass-card">
+            <button class="modal-close" id="modal-close-btn" aria-label="Tutup modal">&times;</button>
+            <div id="modal-body">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TOAST NOTIFICATION ========== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
